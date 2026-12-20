@@ -473,10 +473,15 @@ function annaphoto_editor_panel_js() {
 		panel.classList.add( 'is-min' );
 
 		panel.addEventListener( 'click', function ( e ) {
+			// Si minimise, cliquer n'importe ou l'ouvre.
+			if ( panel.classList.contains( 'is-min' ) ) {
+				panel.classList.remove( 'is-min' );
+				return;
+			}
 			var t = e.target.closest( 'button' );
 			if ( ! t ) return;
 			if ( t.classList.contains( 'ap-ep-min' ) ) {
-				panel.classList.toggle( 'is-min' );
+				panel.classList.add( 'is-min' );
 				return;
 			}
 			var a = t.getAttribute( 'data-action' );
@@ -521,8 +526,41 @@ function annaphoto_editor_panel_css() {
 		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		font-size: 13px;
 	}
+	/* ============ ETAT MINIMISE : pastille ronde 44x44 ============
+	   Juste une petite bulle 🎨 en bas-gauche, tres discrete.
+	   Anna clique dessus -> le panneau s'agrandit. */
+	#ap-editor-panel.is-min {
+		width: 44px; height: 44px;
+		border-radius: 50%;
+		padding: 0; overflow: hidden;
+		border: 2px solid #fff;
+		background: linear-gradient(135deg, #d4a5a5 0%, #8b6f6f 100%);
+		box-shadow: 0 4px 14px rgba(139,111,111,.35);
+		cursor: pointer;
+		transition: transform .15s ease, box-shadow .15s ease;
+	}
+	#ap-editor-panel.is-min:hover {
+		transform: scale(1.08);
+		box-shadow: 0 6px 20px rgba(139,111,111,.5);
+	}
 	#ap-editor-panel.is-min .ap-ep-body { display: none; }
-	#ap-editor-panel.is-min .ap-ep-min::before { content: '+'; }
+	#ap-editor-panel.is-min .ap-ep-head {
+		background: transparent; padding: 0;
+		width: 100%; height: 100%;
+		display: flex; align-items: center; justify-content: center;
+		font-size: 22px; color: #fff;
+		border-radius: 50%;
+		cursor: pointer;
+	}
+	/* En minimise, on masque le texte du titre, on garde juste
+	   l emoji visible via le ::before du head. */
+	#ap-editor-panel.is-min .ap-ep-head { font-size: 0; }
+	#ap-editor-panel.is-min .ap-ep-head::before {
+		content: '🎨'; font-size: 22px; line-height: 1;
+	}
+	#ap-editor-panel.is-min .ap-ep-min { display: none; }
+
+	/* ============ ETAT OUVERT ============ */
 	#ap-editor-panel .ap-ep-head {
 		background: linear-gradient(135deg, #d4a5a5 0%, #8b6f6f 100%);
 		color: #fff; padding: 10px 14px;
@@ -533,10 +571,13 @@ function annaphoto_editor_panel_css() {
 	}
 	#ap-editor-panel .ap-ep-min {
 		background: rgba(255,255,255,.2); color: #fff;
-		border: 0; width: 24px; height: 24px; border-radius: 50%;
-		cursor: pointer; font-size: 16px; line-height: 1;
+		border: 0; width: 28px; height: 28px; border-radius: 50%;
+		cursor: pointer; font-size: 18px; line-height: 1;
+		font-weight: 700;
 	}
 	#ap-editor-panel .ap-ep-min:hover { background: rgba(255,255,255,.35); }
+	#ap-editor-panel .ap-ep-min::before { content: '−'; }
+	#ap-editor-panel.is-min .ap-ep-min::before { content: '+'; }
 	#ap-editor-panel .ap-ep-body { padding: 14px; }
 	#ap-editor-panel .ap-ep-hint {
 		font-size: 11px; color: #64748b;
