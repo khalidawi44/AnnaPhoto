@@ -468,6 +468,9 @@ function annaphoto_editor_panel_js() {
 				'</div>' +
 			'</div>';
 		document.body.appendChild( panel );
+		// Minimise par defaut pour ne jamais encombrer l'editeur ni les
+		// controles natifs WordPress. Anna clique "+" pour l'ouvrir.
+		panel.classList.add( 'is-min' );
 
 		panel.addEventListener( 'click', function ( e ) {
 			var t = e.target.closest( 'button' );
@@ -503,13 +506,18 @@ function annaphoto_editor_panel_css() {
 	return "
 	#ap-editor-panel {
 		position: fixed;
-		top: 96px; right: 20px;
-		width: 260px;
+		/* Cote gauche de l'ecran pour ne JAMAIS chevaucher la sidebar
+		   Gutenberg qui s'ouvre a droite (Documents, Bloc, Categories,
+		   Image mise en avant...). Avant : right:20px -> masquait tout. */
+		top: 96px; left: 20px;
+		width: 240px;
 		background: #fff;
 		border: 1px solid #e2e8f0;
 		border-radius: 12px;
 		box-shadow: 0 12px 30px rgba(139,111,111,.18);
-		z-index: 999999;
+		/* Z-index modere : au-dessus du contenu mais SOUS les menus et
+		   modales WordPress natifs (sidebar, inspector, barre de bloc). */
+		z-index: 90;
 		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		font-size: 13px;
 	}
